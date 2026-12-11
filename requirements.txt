@@ -1,0 +1,4 @@
+# MyAgent requirements
+# Browser control (Step 4 upgrade) ke liye Playwright chahiye.
+# PC / VPS pe install ke baad ek baar: python3 -m playwright install chromium
+playwright
