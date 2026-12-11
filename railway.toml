@@ -1,0 +1,10 @@
+# Railway deploy config.
+# Railway gives a $5 trial for 30 days, then a small free monthly credit.
+# A polling bot can stay awake on Railway because outbound traffic counts.
+# Set TELEGRAM_BOT_TOKEN and OPENAI_API_KEY in Railway Variables, never in code.
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+startCommand = "python3 run_24x7.py"
+restartPolicyType = "ON_FAILURE"

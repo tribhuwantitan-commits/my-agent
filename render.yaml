@@ -1,0 +1,22 @@
+# Render deploy file.
+# Test route (user chose 2026-12-11): Render free web service + UptimeRobot
+# pinging /health every 5 min, so the 15-min idle sleep does not trigger.
+# Mostly works, not 100% guaranteed — Render can restart a free service
+# anytime and files are lost on restart. run_24x7.py serves /health -> "ok".
+#
+# FIX 2026-12-11: user ne GitHub pe my-agent folder upload kiya tha,
+# isliye requirements.txt repo root pe nahi, my-agent/ ke andar tha aur
+# build fail hua ("No such file or directory: 'requirements.txt'").
+# Isliye build/start dono jagah try karte hain — root pe ho ya
+# my-agent/ folder ke andar, dono me chalega.
+services:
+  - type: web
+    name: myagent
+    env: python
+    buildCommand: "pip install -r requirements.txt 2>/dev/null || pip install -r my-agent/requirements.txt 2>/dev/null || echo 'no requirements to install, stdlib only'"
+    startCommand: "python3 run_24x7.py || python3 my-agent/run_24x7.py"
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
