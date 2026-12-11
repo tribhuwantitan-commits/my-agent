@@ -1,4 +1,9 @@
-# MyAgent requirements
-# Browser control (Step 4 upgrade) ke liye Playwright chahiye.
-# PC / VPS pe install ke baad ek baar: python3 -m playwright install chromium
-playwright
+# MyAgent requirements — Render free pe bot chalane ke liye kuch install nahi chahiye.
+# Sirf Python stdlib use hota hai (Telegram, scheduler, health server).
+#
+# Browser control (Step 4B) ke liye Playwright alag se chahiye — sirf PC / VPS pe:
+#   pip install playwright
+#   python3 -m playwright install chromium
+# Render free (512 MB RAM, 0.1 CPU) pe Chromium chalega nahi, isliye
+# playwright yaha requirements me nahi hai — warna Render build slow/bhaari hoga
+# aur /browse waha kaam nahi karega. PC/VPS pe upar wali 2 commands chalao.
